@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta charset="utf-8">
+<meta name="theme-color" content="#03090f">
+<title>盲航　/　ORISON　·　余声（电脑版）</title>
+<link rel="stylesheet" href="./assets/css/pc.css">
+</head>
+<body class="pre">
+<canvas id="world"></canvas>
+<div id="vanes" hidden></div>
+<main id="hud" hidden>
+ <div id="mission"><div class="mono"><i></i> D<span>09</span>　／　<b id="sector">观景廊</b></div><div id="task"></div><div id="route"></div></div>
+ <div id="top"></div>
+ <div id="waypoint" hidden><span id="azimuth">▲</span><span id="distance"></span></div>
+ <button id="lockGate" data-action="Z" hidden></button>
+ <div id="contact" hidden><i id="sourceAngle">▲</i><div><small id="query"></small><div id="echoText"></div><div class="trace"><b id="seismic"></b></div></div><em id="taps"></em></div>
+ <div id="point"></div><div id="prompt" hidden></div>
+ <div id="news" hidden></div>
+ <div id="fit"><div id="track"><div id="energy"></div></div><div id="resources"></div><div id="charge"></div></div>
+ <div id="hint" class="desk"><kbd>空格</kbd> 回头　<kbd>X</kbd> 闪光　<kbd>Q</kbd> 扫描仪　<kbd>F</kbd> 手电　<kbd>M</kbd> 地图　<kbd>J</kbd> 记录　<kbd>Esc</kbd> 暂停</div>
+ <div id="walk" class="mobile"><i></i></div>
+ <div id="pad" class="mobile"><button data-action="Q">雷达</button><button data-action="F">手电</button><button data-action="M">地图</button><button data-action="C">蹲行</button><button data-action="R">诱饵</button><button data-action="E">操作</button></div>
+ <button class="mobile" id="flashBtn" data-action="X">闪光</button><button class="mobile" id="rear">回头</button>
+ <button class="mobile" id="pause" data-action="Escape">Ⅱ</button>
+</main>
+<aside id="tools" hidden>
+ <a id="switchEntry" href="./index.html" title="返回双端入口 / 切换手机版">入口</a>
+ <button id="renderMode" aria-label="选择画质" title="切换画质 · P"><svg viewBox="0 0 24 24"><path d="M3 4H21V17H3ZM8 21H16M12 17V21M6 13L10 9L13 12L16 8L19 11"/></svg><span id="modeName">自动</span></button>
+ <button title="切换声音 · V" aria-label="声音" id="sound"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M15.5 9Q18 12 15.5 15M18 6Q24 12 18 18"/></svg></button>
+ <button title="全屏 · G" aria-label="全屏" id="full"><svg viewBox="0 0 24 24"><path d="M4 10V4H10M14 4H20V10M4 14V20H10M14 20H20V14"/></svg></button>
+</aside>
+<div id="start" class="screen" hidden>
+ <div class="stamp"><svg width="43" height="33" viewBox="0 0 46 35" fill="none" stroke="currentColor" stroke-width="2"><circle cx="23" cy="17" r="14"/><path d="M0 17H46M2 22H43M9 27H37M16 12H30L23 3Z"/></svg><span>O R I S O N　 /　 0 9<br><small>INTERSTELLAR FREIGHT</small></span></div>
+ <section id="intro">
+  <div class="eyebrow"><i></i> DECK　09　　//　　余 声</div>
+  <h1>盲航<span>余声</span></h1><div id="latin">ORISON <small>/ ECHO</small></div>
+  <p>失联两年后，货舰再次发来求救信号。<br>录音里，是你妹妹的声音。</p>
+  <div id="returning" hidden><button id="continue">继续航程　⟶</button><span id="savedAt"></span></div>
+  <button class="primary" id="enter">开始航程 <em>⟶</em></button>
+  <button class="minor" id="jump" title="已取得通行卡，直接开始逃离">直接追逐</button>
+  <button class="minor" id="guide">操作指南</button>
+ </section>
+ <footer><span><svg viewBox="0 0 24 24"><path d="M3 16V11A9 9 0 0 1 21 11V16M3 13H7V20H5Q3 20 3 18ZM21 13H17V20H19Q21 20 21 18Z"/></svg> 建议佩戴耳机</span><button id="trailer" aria-label="观看 27 秒实时预告"><svg viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z"/></svg>观看预告　<span>00:27</span></button><span id="endingProgress">第一人称　 /　探索逃生</span></footer>
+</div>
+<section class="overlay" id="menu" hidden><article>
+<div class="eyebrow">ORISON　 /　 09</div>
+<h2 id="heading"></h2>
+<p id="summary"></p>
+<div id="keylist">
+ <div class="desk"><strong>W A S D</strong>移动　 / 　鼠标转向</div>
+ <div class="desk"><strong>Shift　·　C</strong>按住奔跑　 / 　切换蹲行</div>
+ <div class="desk"><strong>空格</strong>按住回头，移动方向不变</div>
+ <div class="desk"><strong>E　·　F</strong>互动或藏身　 / 　开关手电</div>
+ <div class="desk"><strong>Q　·　R　·　Z</strong>雷达　/　投饵　/　落闸</div>
+ <div class="desk"><strong>M　·　Esc</strong>甲板图　 / 　暂停</div>
+ <div class="desk"><strong>X　·　J</strong>闪光驱离　 / 　航行记录</div>
+ <div class="desk"><strong>V　·　G</strong>声音　 / 　全屏</div>
+ <div class="mobile">左侧摇杆移动，推到底奔跑。滑动右侧转向。靠近物品，点击「操作」。</div>
+ <div class="desk"><strong>H　·　P</strong>显隐界面　 / 　切换画质</div>
+ <p>长按雷达键敲击两下。四秒后听回声判断它的位置，小心它会循声靠近。它蓄力时向侧面避开，或在十米内对准它闪光。脱离视线后可躲进绿灯柜。按住互动键转阀门，穿过隔离门后可落闸。</p>
+ <div class="tune"><label>强度 <select id="difficulty"><option value="normal">惊悚</option><option value="story">叙事</option></select></label><label><input type="checkbox" id="guideWay" checked> 路标</label><label><input type="checkbox" id="ray" checked> 光追反射</label></div>
+ <div class="tune"><label for="graphics">渲染画质</label><select id="graphics" aria-label="渲染画质"><option value="0">自动</option><option value="1">高画质</option><option value="2">流畅</option></select><label><input id="steady" type="checkbox"> 减轻晃动</label></div>
+ <div class="adjust"><label class="desk">鼠标灵敏度 <input id="sense" type="range" min="3" max="22" value="10"></label>
+ <label>暗部亮度 <input id="brightness" type="range" min="80" max="145" step="5" value="100"></label></div>
+</div>
+<output id="qualityState"></output><button id="resume" class="primary"></button> <button id="leave" class="minor">返回标题</button>
+</article></section>
+<section id="chart" class="overlay" hidden><article>
+<header><span>09　 /　 甲板总图</span><button id="extra" hidden>追踪改装</button><button id="logbook">航行记录　J</button><button id="close">收起　Ｍ　×</button></header>
+<canvas width="1480" height="762" id="map"></canvas><p id="destination"></p>
+</article></section>
+<section id="terminal" class="overlay" hidden><article id="terminalBody">
+ <header><span id="stationNo"></span><button id="returnDeck">离开　×</button></header>
+ <h2 id="stationName"></h2><p id="lesson"></p>
+ <div id="powerUI" hidden><span id="portIn">IN</span><div id="bus"></div><span id="portOut">OUT</span></div>
+ <div id="radioUI" hidden><canvas width="840" height="246" id="trace"></canvas>
+ <label>频率　<input type="range" min="1" max="16" id="carrier"><output id="waveA"></output></label>
+ <label>相位　<input type="range" min="0" max="16" id="delay"><output id="waveB"></output></label></div>
+ <div id="sealUI" hidden>
+   <button id="muteBeacon"><b>01　切断信标</b><span>封锁航道，向外界传送已回收的记录。母舰将进入静默。</span></button>
+   <button id="answerBeacon"><b>02　回应呼叫</b><span>把坐标发给拖船。如果船上还有幸存者，这是他们最后的机会。</span></button>
+ </div>
+ <div id="workshopUI" hidden>
+   <button id="perk0"><svg viewBox="0 0 38 38"><path d="M24 3L8 23H17L14 35L31 15H21Z"/></svg><b>01　脉冲电容</b><span>手电闪光的充电时间减半。适合正面遭遇。</span></button>
+   <button id="perk1"><svg viewBox="0 0 38 38"><path d="M18 9C7 11 9 28 16 23C18 20 16 14 21 13ZM12 27L18 26L19 32L14 33ZM22 4Q33 7 27 19L22 17ZM22 22L26 23L25 28L21 27Z"/></svg><b>02　静音鞋底</b><span>脚步能被听见的距离减半，奔跑少消耗三成体力。</span></button>
+   <button id="perk2"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="3"/><path d="M12 12Q5 19 12 26M26 12Q33 19 26 26M8 7Q-3 19 8 31M30 7Q41 19 30 31"/></svg><b>03　诱饵增幅器</b><span>补充四枚诱饵，每枚诱饵的有效时间延长一半。</span></button>
+ </div>
+ <div id="journalUI" hidden><nav id="records"></nav><section id="paper"><span id="journalLocation"></span><h3 id="journalName"></h3><img id="souvenir" alt="值班结束后的船员合照" hidden><p id="journalText"></p></section></div>
+ <div class="confirmation"><span id="meter"></span><button id="assist">校准一步</button><button class="primary" id="apply"></button></div>
+</article></section>
+<div id="movie" hidden><div id="filmBars"></div><div id="filmTitle"></div><div id="slug"></div><div id="captions"></div><button id="skipFilm">跳过　⟶</button></div>
+<div id="loading"><div><div class="eyebrow">O R I S O N　 /　 0 9</div><h3 id="loadText">正在接入九号甲板</h3><div id="line"><span></span></div></div></div>
+<script>window.__ORISON_MOBILE__=false;window.__ORISON_CONFIG__={mode:'pc',textures:{orbit:'./assets/textures/pc/orbit.png',bulkhead:'./assets/textures/pc/bulkhead.png',deck:'./assets/textures/pc/deck.png',alloy:'./assets/textures/pc/alloy.png',bone:'./assets/textures/pc/bone.png',trims:'./assets/textures/pc/trims.png',manifold:'./assets/textures/pc/manifold.png',plates:'./assets/textures/pc/plates.png',enamel:'./assets/textures/pc/enamel.png',crew:'./assets/textures/pc/crew.png'},data:{illum:'./assets/data/illum.json',bricks:'./assets/data/bricks.json',mill:'./assets/data/mill.json',probe:'./assets/data/probe.json'}};</script>
+<script src="./assets/js/three.min.js"></script>
+<script src="./assets/js/engine.js"></script>
+<script src="./assets/js/pc-app.js"></script>
+</body></html>

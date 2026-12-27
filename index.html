@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050c12">
+  <title>盲航 / ORISON · 余声 — 双端入口</title>
+  <link rel="stylesheet" href="./assets/css/landing.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="grid-lines"></div>
+    <div class="glow glow-amber"></div>
+    <div class="glow glow-teal"></div>
+    <div class="scanline"></div>
+  </div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="stamp">
+        <svg viewBox="0 0 46 35" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="23" cy="17" r="14"/>
+          <path d="M0 17H46M2 22H43M9 27H37M16 12H30L23 3Z"/>
+        </svg>
+        <div>
+          <div class="stamp-title">O R I S O N &nbsp;/&nbsp; 0 9</div>
+          <div class="stamp-sub">INTERSTELLAR FREIGHT · ECHO EDITION</div>
+        </div>
+      </div>
+      <div class="status-pill" id="devicePill">
+        <span class="dot"></span>
+        <span id="deviceText">正在识别终端类型</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><i></i>DECK 09 &nbsp;//&nbsp; 静态双端发行版</div>
+      <h1>盲航<span>余声</span></h1>
+      <div class="latin">ORISON <small>/ ECHO</small></div>
+      <p class="lead">
+        失联两年后，货舰再次发来求救信号。录音里，是你妹妹的声音。<br>
+        请选择与当前设备匹配的版本进入九号甲板；同浏览器下电脑版与手机版存档互通。
+      </p>
+      <div class="save-banner" id="saveBanner" hidden>
+        <span class="save-label">检测到本地航程记录</span>
+        <span class="save-meta" id="saveMeta"></span>
+      </div>
+    </section>
+
+    <section class="entries" aria-label="选择入口">
+      <a class="card card-pc" id="entryPC" href="./pc.html">
+        <div class="card-head">
+          <span class="card-tag">DESKTOP // 完整原体验</span>
+          <span class="rec-badge" id="recPC" hidden>推荐当前设备</span>
+        </div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <rect x="4" y="6" width="28" height="19" rx="1.5"/>
+            <path d="M13 30H23M18 25V30M8 15L13 11L17 15L22 10L28 14"/>
+          </svg>
+        </div>
+        <h2>进入电脑版</h2>
+        <p class="card-desc">完整保留原始试玩版视听与操控手感，适合键鼠大屏游玩。</p>
+        <ul class="specs">
+          <li><strong>操控</strong>WASD 移动 + 鼠标锁屏转向 + 全快捷键</li>
+          <li><strong>画质</strong>原始无损贴图 + 完整体素光追与间接照明</li>
+          <li><strong>声场</strong>实时空间 Web Audio，建议佩戴耳机</li>
+        </ul>
+        <div class="card-cta">启动电脑版 <em>⟶</em></div>
+      </a>
+
+      <a class="card card-mobile" id="entryMobile" href="./mobile.html">
+        <div class="card-head">
+          <span class="card-tag">MOBILE // 触屏专版</span>
+          <span class="rec-badge" id="recMobile" hidden>推荐当前设备</span>
+        </div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <rect x="10" y="3" width="16" height="30" rx="2.5"/>
+            <path d="M15 7H21M16 29H20"/>
+            <circle cx="15" cy="21" r="2.2"/>
+            <path d="M21 15V23M23.5 19H18.5"/>
+          </svg>
+        </div>
+        <h2>进入手机版</h2>
+        <p class="card-desc">专为小屏与触屏重构界面、交互、音频解锁及 GPU 负载策略。</p>
+        <ul class="specs">
+          <li><strong>操控</strong>左侧浮动摇杆奔跑 + 右侧滑屏转向 + 大号动态交互键</li>
+          <li><strong>适配</strong>横竖屏自动重排、雷达长按敲壁、转阀进度环、解码微调</li>
+          <li><strong>性能</strong>轻量化贴图包 + 光追按需加载，流畅运行全剧情与三结局</li>
+        </ul>
+        <div class="card-cta">启动手机版 <em>⟶</em></div>
+      </a>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-item">
+        <span>推荐浏览器：</span>Chrome / Edge / Safari（需开启 WebGL 与硬件加速）
+      </div>
+      <div class="foot-item">
+        <span>手机游玩建议：</span>横屏视野更佳，亦完整支持竖屏单手/双手操作；进入后轻触即解锁空间音效
+      </div>
+    </footer>
+  </main>
+
+  <script>
+  (function(){
+    'use strict';
+    const ua = navigator.userAgent || '';
+    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    const narrow = Math.min(window.innerWidth, window.innerHeight) <= 820;
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua) || (coarse && narrow);
+
+    const recPC = document.getElementById('recPC');
+    const recMobile = document.getElementById('recMobile');
+    const entryPC = document.getElementById('entryPC');
+    const entryMobile = document.getElementById('entryMobile');
+    const deviceText = document.getElementById('deviceText');
+
+    if (isMobile) {
+      recMobile.hidden = false;
+      entryMobile.classList.add('is-recommended');
+      deviceText.textContent = '检测到触屏移动设备 · 推荐手机版';
+    } else {
+      recPC.hidden = false;
+      entryPC.classList.add('is-recommended');
+      deviceText.textContent = '检测到桌面端设备 · 推荐电脑版';
+    }
+
+    const titles = ['未接来电','余电','隔离失效','一张合照','第二声道','降温','排空','分岔','回声'];
+    try {
+      const saveRaw = localStorage.getItem('orison.echo.save.2');
+      const endRaw = localStorage.getItem('orison.echo.endings.2');
+      const save = saveRaw ? JSON.parse(saveRaw) : null;
+      const ends = endRaw ? JSON.parse(endRaw) : [];
+      const endCount = Array.isArray(ends) ? ends.filter(n => [0,1,2].includes(n)).length : 0;
+      if (save && Array.isArray(save.ids)) {
+        const sec = Math.min(titles.length - 1, save.ids.length);
+        const mins = String(Math.floor((save.time || 0) / 60)).padStart(2, '0');
+        const secs = String(Math.floor((save.time || 0) % 60)).padStart(2, '0');
+        document.getElementById('saveMeta').textContent =
+          '第 ' + String(sec + 1).padStart(2, '0') + ' 节 · ' + titles[sec] +
+          '　|　记录 ' + (Array.isArray(save.logs) ? save.logs.length : 0) + ' / 7' +
+          '　|　用时 ' + mins + '′' + secs + '″' +
+          '　|　已达成结局 ' + endCount + ' / 3';
+        document.getElementById('saveBanner').hidden = false;
+      } else if (endCount > 0) {
+        document.getElementById('saveMeta').textContent = '已达成结局 ' + endCount + ' / 3';
+        document.getElementById('saveBanner').hidden = false;
+      }
+    } catch (_) {}
+  })();
+  </script>
+</body>
+</html>
